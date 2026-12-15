@@ -25,20 +25,8 @@ body {
 #map-box { position: relative; flex: 1; min-height: 0; }
 #map { position: absolute; inset: 0; }
 
-#edge {
-  position: absolute;
-  z-index: 1000;
-  top: 0;
-  bottom: 28px;
-  right: 0;
-  width: 30px;
-  border: 0;
-  background: rgba(15, 23, 42, .14);
-  color: #0f172a;
-  font-size: 30px;
-  font-weight: 700;
-  touch-action: none;
-}
+/* Zona invisible en el borde derecho: permite deslizar a la tabla sin mover el mapa */
+#edge { position: absolute; z-index: 1000; top: 0; bottom: 28px; right: 0; width: 28px; touch-action: none; }
 
 .dot {
   background: #dc2626;
@@ -120,13 +108,19 @@ th, td {
   border-radius: 6px;
   text-align: center;
   vertical-align: middle;
-  font-size: clamp(8px, 2.7vw, 13px);
+  font-size: clamp(8px, 2.6vw, 13px);
+  letter-spacing: -.2px;
   font-weight: 800;
   line-height: 1.1;
   overflow: hidden;
 }
 thead th { background: #0f172a; color: #fff; hyphens: manual; }
-thead th:first-child { width: 40px; }
+#screen-table { padding-left: 2px; padding-right: 2px; }
+#screen-table table { border-spacing: 1px; }
+#screen-table th, #screen-table td { height: 46px; padding: 0; }
+#screen-table thead th { height: 32px; }
+thead th:first-child { width: 19%; }
+thead th:last-child { width: 7%; }
 tbody th { background: #cbd5e1; }
 abbr { text-decoration: none; }
 

@@ -24,7 +24,7 @@
   });
 
   // En el mapa, arrastrar mueve el mapa: por eso ahí solo se cambia de pantalla
-  // desde la franja derecha o la barra inferior. En la tabla, desde cualquier lado.
+  // desde el borde derecho, la lista de hoy o la barra inferior. En la tabla, desde cualquier lado.
   function enableSwipe(element) {
     var x0, y0, t0, dx, axis, active = false;
 
@@ -67,7 +67,6 @@
   }
 
   var edge = document.getElementById('edge');
-  edge.addEventListener('click', function () { goTo(1); });
   enableSwipe(edge);
   enableSwipe(document.getElementById('screen-table'));
   enableSwipe(document.getElementById('tabs'));
@@ -80,15 +79,15 @@
   function renderToday() {
     var day = (new Date().getDay() + 6) % 7; // 0 = lunes
     var week = document.querySelector('#screen-table table');
-    var names = week.tHead.rows[0].cells;
-    var cells = week.tBodies[0].rows[day].cells;
+    var rows = week.tBodies[0].rows;
     var html = '';
 
-    for (var i = 1; i < cells.length; i++) {
-      if (cells[i].className === 'no') continue;
-      var name = names[i].innerHTML.replace(/<br>/g, ' ').replace(/&shy;|\u00ad/g, '');
-      var type = cells[i].className;
-      var action = type === 'mix' ? 'LEVANTA / REPONE' : cells[i].textContent;
+    for (var i = 0; i < rows.length; i++) {
+      var cell = rows[i].cells[day + 1];
+      if (cell.className === 'no') continue;
+      var name = rows[i].cells[0].textContent;
+      var type = cell.className;
+      var action = type === 'mix' ? 'LEVANTA / REPONE' : cell.textContent;
       html += '<tr><th scope="row">' + name + '</th><td><b class="' + type + '">' + action + '</b></td></tr>';
     }
 

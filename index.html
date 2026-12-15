@@ -7,7 +7,7 @@
   <title>Mis recorridos</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <main id="app">
@@ -17,7 +17,7 @@
       <section class="screen" id="screen-map" aria-label="Mapa de Montevideo">
         <div id="map-box">
           <div id="map"></div>
-          <button id="edge" type="button" aria-label="Ir a la tabla">‹</button>
+          <div id="edge"></div>
         </div>
         <div id="today">
           <h2>LOCALES DE HOY <span id="today-day"></span></h2>
@@ -31,50 +31,40 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Día</th>
-              <th scope="col">DISCO<br>11</th>
-              <th scope="col">CARRU&shy;SELL</th>
-              <th scope="col">ORE&shy;FAL</th>
-              <th scope="col">AGE&shy;RAN</th>
-              <th scope="col">TATA<br>318</th>
-              <th scope="col">TATA<br>312</th>
+              <th scope="col">Local</th>
+              <th scope="col"><abbr title="Lunes">LUN</abbr></th>
+              <th scope="col"><abbr title="Martes">MAR</abbr></th>
+              <th scope="col"><abbr title="Miércoles">MIÉ</abbr></th>
+              <th scope="col"><abbr title="Jueves">JUE</abbr></th>
+              <th scope="col"><abbr title="Viernes">VIE</abbr></th>
+              <th scope="col"><abbr title="Sábado">SÁB</abbr></th>
+              <th scope="col"><abbr title="Domingo">DOM</abbr></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><abbr title="Lunes">LUN</abbr></th>
-              <td class="rep">REPONE</td><td class="rep">REPONE</td><td class="rep">REPONE</td>
-              <td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td>
+              <th scope="row">DISCO 11</th>
+              <td class="rep">REPONE</td><td class="vis">VISITA</td><td class="vis">VISITA</td><td class="vis">VISITA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td>
             </tr>
             <tr>
-              <th scope="row"><abbr title="Martes">MAR</abbr></th>
-              <td class="vis">VISITA</td><td class="lev">LEVANTA</td><td class="no">—</td>
-              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td>
+              <th scope="row">CARRUSELL</th>
+              <td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="no">—</td><td class="no">—</td>
             </tr>
             <tr>
-              <th scope="row"><abbr title="Miércoles">MIÉ</abbr></th>
-              <td class="vis">VISITA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td>
-              <td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td>
+              <th scope="row">OREFAL</th>
+              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="mix">LEV/<br>REPO</td><td class="no">—</td>
             </tr>
             <tr>
-              <th scope="row"><abbr title="Jueves">JUE</abbr></th>
-              <td class="vis">VISITA</td><td class="no">—</td><td class="rep">REPONE</td>
-              <td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td>
+              <th scope="row">AGERAN</th>
+              <td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="no">—</td>
             </tr>
             <tr>
-              <th scope="row"><abbr title="Viernes">VIE</abbr></th>
-              <td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td>
-              <td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="vis">VISITA</td>
+              <th scope="row">TATA 318</th>
+              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td><td class="no">—</td>
             </tr>
             <tr>
-              <th scope="row"><abbr title="Sábado">SÁB</abbr></th>
-              <td class="lev">LEVANTA</td><td class="no">—</td><td class="mix">LEV/<br>REPO</td>
-              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
-            </tr>
-            <tr>
-              <th scope="row"><abbr title="Domingo">DOM</abbr></th>
-              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
-              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
+              <th scope="row">TATA 312</th>
+              <td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="vis">VISITA</td><td class="no">—</td><td class="no">—</td>
             </tr>
           </tbody>
         </table>
@@ -101,6 +91,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
