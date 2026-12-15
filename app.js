@@ -73,6 +73,36 @@
   enableSwipe(document.getElementById('tabs'));
   goTo(0);
 
+  /* =================== Locales de hoy =================== */
+  // Lee la tabla semanal: así las actividades se editan en un solo lugar
+  var DAYS = ['LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO', 'DOMINGO'];
+
+  function renderToday() {
+    var day = (new Date().getDay() + 6) % 7; // 0 = lunes
+    var week = document.querySelector('#screen-table table');
+    var names = week.tHead.rows[0].cells;
+    var cells = week.tBodies[0].rows[day].cells;
+    var html = '';
+
+    for (var i = 1; i < cells.length; i++) {
+      if (cells[i].className === 'no') continue;
+      var name = names[i].innerHTML.replace(/<br>/g, ' ').replace(/&shy;|\u00ad/g, '');
+      var type = cells[i].className;
+      var action = type === 'mix' ? 'LEVANTA / REPONE' : cells[i].textContent;
+      html += '<tr><th scope="row">' + name + '</th><td><b class="' + type + '">' + action + '</b></td></tr>';
+    }
+
+    document.getElementById('today-day').textContent = DAYS[day];
+    document.getElementById('today-rows').innerHTML =
+      html || '<tr><th class="empty">Hoy no hay actividades</th></tr>';
+  }
+
+  renderToday();
+  enableSwipe(document.getElementById('today'));
+  // Si la app queda abierta, se actualiza al cambiar el día
+  document.addEventListener('visibilitychange', renderToday);
+  setInterval(renderToday, 60000);
+
   /* ======================== Mapa ======================== */
   var PLACES = [
     { name: 'CARRUSELL',          pos: [-34.8902534, -56.1524001] },
@@ -98,8 +128,8 @@
 
   function fitAll() {
     map.fitBounds(PLACES.map(function (p) { return p.pos; }), {
-      paddingTopLeft: [45, 90],
-      paddingBottomRight: [60, 90],
+      paddingTopLeft: [45, 55],
+      paddingBottomRight: [60, 55],
       animate: false
     });
   }
@@ -232,9 +262,11 @@
 
   layout();
 
-  window.addEventListener('resize', function () {
+  window.addEventListener('resize', function () { goTo(current); });
+
+  // Reacomoda el mapa si cambia su alto (giro del celular o cambio de día)
+  new ResizeObserver(function () {
     map.invalidateSize();
-    goTo(current);
     layout();
-  });
+  }).observe(document.getElementById('map-box'));
 })();
