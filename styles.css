@@ -1,0 +1,151 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  background: #f1f5f9;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app { flex: 1; min-height: 0; overflow: hidden; padding-top: env(safe-area-inset-top); background: #0f172a; }
+
+#track { display: flex; width: 200%; height: 100%; transition: transform .28s ease; }
+#track.dragging { transition: none; }
+
+.screen { position: relative; width: 50%; height: 100%; background: #f1f5f9; }
+
+/* ---------- Mapa ---------- */
+#map { position: absolute; inset: 0; }
+
+#edge {
+  position: absolute;
+  z-index: 1000;
+  top: 0;
+  bottom: 28px;
+  right: 0;
+  width: 30px;
+  border: 0;
+  background: rgba(15, 23, 42, .14);
+  color: #0f172a;
+  font-size: 30px;
+  font-weight: 700;
+  touch-action: none;
+}
+
+.dot {
+  background: #dc2626;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+}
+.dot.active { background: #facc15; border-color: #0f172a; }
+
+#labels { position: absolute; inset: 0; z-index: 650; overflow: hidden; pointer-events: none; }
+#labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#labels line { stroke: #0f172a; stroke-width: 2; }
+.zooming #labels { visibility: hidden; }
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px 8px;
+  border: 2px solid #0f172a;
+  border-radius: 9px;
+  background: #fff;
+  color: #0f172a;
+  font: 800 16px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  white-space: pre;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  pointer-events: auto;
+}
+.label.active { z-index: 2; background: #facc15; box-shadow: 0 0 0 4px #0f172a, 0 4px 14px rgba(0, 0, 0, .45); }
+
+/* ---------- Tabla ---------- */
+#screen-table {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 10px 8px 16px;
+}
+
+h1, h2 { font-size: 17px; margin: 0 4px 8px; }
+h2 { margin-top: 18px; }
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+th, td {
+  height: 38px;
+  border-radius: 6px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: clamp(8px, 2.7vw, 13px);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow: hidden;
+}
+thead th { background: #0f172a; color: #fff; hyphens: manual; }
+thead th:first-child { width: 40px; }
+tbody th { background: #cbd5e1; }
+abbr { text-decoration: none; }
+
+.rep { background: #bbf7d0; color: #14532d; }
+.lev { background: #fed7aa; color: #7c2d12; }
+.vis { background: #bfdbfe; color: #1e3a8a; }
+.mix { background: linear-gradient(135deg, #fed7aa 50%, #bbf7d0 50%); color: #0f172a; }
+.no  { background: #e2e8f0; color: #94a3b8; }
+
+.hours { list-style: none; }
+.hours li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.hours small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #475569; }
+.hours b { font-size: 21px; font-variant-numeric: tabular-nums; }
+.note { margin: 8px 4px 0; font-size: 13px; color: #475569; }
+
+/* ---------- Indicadores ---------- */
+#tabs {
+  display: flex;
+  background: #0f172a;
+  padding-bottom: env(safe-area-inset-bottom);
+  touch-action: none;
+}
+#tabs button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0 10px;
+  border: 0;
+  background: none;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+}
+#tabs i { width: 10px; height: 5px; border-radius: 3px; background: #475569; transition: width .2s; }
+#tabs .active { color: #fff; }
+#tabs .active i { width: 36px; background: #facc15; }

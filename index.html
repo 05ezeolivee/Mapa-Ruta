@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Mis recorridos</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <div id="track">
+
+      <!-- Pantalla 1: mapa -->
+      <section class="screen" id="screen-map" aria-label="Mapa de Montevideo">
+        <div id="map"></div>
+        <button id="edge" type="button" aria-label="Ir a la tabla">‹</button>
+      </section>
+
+      <!-- Pantalla 2: tabla y horarios -->
+      <section class="screen" id="screen-table" aria-label="Actividades y horarios">
+        <h1>Actividades semanales</h1>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Día</th>
+              <th scope="col">DISCO<br>11</th>
+              <th scope="col">CARRU&shy;SELL</th>
+              <th scope="col">ORE&shy;FAL</th>
+              <th scope="col">AGE&shy;RAN</th>
+              <th scope="col">TATA<br>318</th>
+              <th scope="col">TATA<br>312</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><abbr title="Lunes">LUN</abbr></th>
+              <td class="rep">REPONE</td><td class="rep">REPONE</td><td class="rep">REPONE</td>
+              <td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Martes">MAR</abbr></th>
+              <td class="vis">VISITA</td><td class="lev">LEVANTA</td><td class="no">—</td>
+              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Miércoles">MIÉ</abbr></th>
+              <td class="vis">VISITA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td>
+              <td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Jueves">JUE</abbr></th>
+              <td class="vis">VISITA</td><td class="no">—</td><td class="rep">REPONE</td>
+              <td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Viernes">VIE</abbr></th>
+              <td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td>
+              <td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="vis">VISITA</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Sábado">SÁB</abbr></th>
+              <td class="lev">LEVANTA</td><td class="no">—</td><td class="mix">LEV/<br>REPO</td>
+              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
+            </tr>
+            <tr>
+              <th scope="row"><abbr title="Domingo">DOM</abbr></th>
+              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
+              <td class="no">—</td><td class="no">—</td><td class="no">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Pedidos y descargas</h2>
+        <ul class="hours">
+          <li><span>PEDIDOS TATA</span><b>12:00</b></li>
+          <li><span>PEDIDOS TIENDA INGLESA</span><b>13:00</b></li>
+          <li><span>PEDIDOS MACRO MERCADO</span><b>14:00</b></li>
+          <li><span>PEDIDOS POLAKOF</span><b>12:00</b></li>
+          <li><span>PEDIDOS EN DRIVE<small>HORMAS / TODO A / OTROS</small></span><b>17:00</b></li>
+          <li><span>DESCARGA PEDIDOS Q4T<small>Lunes a viernes</small></span><b>16:30</b></li>
+          <li><span>DESCARGA PEDIDOS Q4T<small>Sábados</small></span><b>12:30</b></li>
+        </ul>
+        <p class="note">Todos los horarios son <strong>antes de</strong> la hora indicada.</p>
+      </section>
+    </div>
+  </main>
+
+  <nav id="tabs">
+    <button type="button" class="active" aria-current="page"><i></i>Mapa</button>
+    <button type="button"><i></i>Tabla</button>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
