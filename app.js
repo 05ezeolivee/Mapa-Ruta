@@ -186,9 +186,9 @@
     var size = map.getSize();
     var points = PLACES.map(function (p) { return map.latLngToContainerPoint(p.pos); });
 
-    // Zonas que ningún nombre puede tapar: marcadores, botones de zoom y créditos
+    // Zonas que ningún nombre puede tapar: marcadores, botones de zoom/ubicación y créditos
     var taken = points.map(function (p) { return { x: p.x - 13, y: p.y - 13, w: 26, h: 26 }; });
-    taken.push({ x: 0, y: 0, w: 52, h: 90 });
+    taken.push({ x: 0, y: 0, w: 52, h: 124 });
     taken.push({ x: 0, y: size.y - 24, w: size.x, h: 24 });
 
     // Primero los marcadores con más vecinos
@@ -260,6 +260,132 @@
   map.on('zoomend', function () { map.getContainer().classList.remove('zooming'); });
 
   layout();
+
+  /* ================ Ubicación del usuario ================ */
+  var GEO_OPTIONS = { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 };
+  var geoMsg = document.getElementById('geo-msg');
+  var geoTimer = null;
+  var watchId = null;
+  var centerNext = false;   // centrar el mapa en la próxima posición recibida
+  var resumeWatch = false;  // retomar el seguimiento al volver a la app
+  var meLatLng = null;
+  var me = null;            // { dot, circle }
+  var locateBtn = null;
+
+  function notify(text) {
+    geoMsg.textContent = text;
+    geoMsg.classList.add('show');
+    clearTimeout(geoTimer);
+    geoTimer = setTimeout(function () { geoMsg.classList.remove('show'); }, 4500);
+  }
+
+  function centerOnMe() {
+    map.setView(meLatLng, Math.max(map.getZoom(), 16));
+  }
+
+  function onFix(pos) {
+    meLatLng = [pos.coords.latitude, pos.coords.longitude];
+    var radius = pos.coords.accuracy;
+
+    if (!me) {
+      me = {
+        circle: L.circle(meLatLng, {
+          radius: radius, interactive: false,
+          weight: 1, color: '#2563eb', fillColor: '#2563eb', fillOpacity: 0.12
+        }).addTo(map),
+        dot: L.marker(meLatLng, {
+          icon: L.divIcon({ className: 'me', iconSize: [18, 18] }),
+          interactive: false, keyboard: false, zIndexOffset: 1000
+        }).addTo(map)
+      };
+    } else {
+      me.circle.setLatLng(meLatLng).setRadius(radius);
+      me.dot.setLatLng(meLatLng);
+    }
+
+    if (centerNext) {
+      centerNext = false;
+      centerOnMe();
+    }
+  }
+
+  function onError(err) {
+    if (err.code === 1) { // permiso denegado
+      stopWatch();
+      centerNext = false;
+      notify('Permiso de ubicación denegado. Habilitalo en los ajustes del navegador.');
+    } else if (err.code === 3) {
+      notify('Buscando tu ubicación… está tardando más de lo normal.');
+    } else {
+      notify('No se pudo obtener tu ubicación.');
+    }
+  }
+
+  function startWatch(center) {
+    if (!navigator.geolocation) {
+      notify('Tu navegador no permite obtener la ubicación.');
+      return;
+    }
+    if (center) centerNext = true;
+    if (watchId !== null) return;
+    watchId = navigator.geolocation.watchPosition(onFix, onError, GEO_OPTIONS);
+    locateBtn.classList.add('on');
+  }
+
+  function stopWatch() {
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+    locateBtn.classList.remove('on');
+  }
+
+  // Primer toque: pide permiso y sigue la ubicación. Siguientes: vuelve a centrar
+  function locate() {
+    if (watchId === null) startWatch(true);
+    else if (meLatLng) centerOnMe();
+    else notify('Buscando tu ubicación…');
+  }
+
+  var Locate = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd: function () {
+      var bar = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+      var btn = L.DomUtil.create('a', 'locate', bar);
+      btn.href = '#';
+      btn.title = 'Mi ubicación';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('aria-label', 'Mi ubicación');
+      btn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>' +
+        '<path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>';
+      L.DomEvent.disableClickPropagation(bar);
+      L.DomEvent.on(btn, 'click', function (e) {
+        L.DomEvent.preventDefault(e);
+        locate();
+      });
+      locateBtn = btn;
+      return bar;
+    }
+  });
+  map.addControl(new Locate());
+
+  // Si el permiso ya fue concedido, muestra la ubicación sin mover la vista
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'geolocation' }).then(function (status) {
+      if (status.state === 'granted') startWatch(false);
+    }).catch(function () {});
+  }
+
+  // Ahorra batería: pausa el seguimiento con la app en segundo plano
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      resumeWatch = watchId !== null;
+      if (resumeWatch) stopWatch();
+    } else if (resumeWatch) {
+      resumeWatch = false;
+      startWatch(false);
+    }
+  });
 
   window.addEventListener('resize', function () { goTo(current); });
 

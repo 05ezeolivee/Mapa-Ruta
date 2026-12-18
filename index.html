@@ -7,7 +7,7 @@
   <title>Mis recorridos</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <main id="app">
@@ -18,6 +18,7 @@
         <div id="map-box">
           <div id="map"></div>
           <div id="edge"></div>
+          <div id="geo-msg" role="status" aria-live="polite"></div>
         </div>
         <div id="today">
           <h2>LOCALES DE HOY <span id="today-day"></span></h2>
@@ -44,7 +45,7 @@
           <tbody>
             <tr>
               <th scope="row">DISCO 11</th>
-              <td class="rep">REPONE</td><td class="vis">VISITA</td><td class="vis">VISITA</td><td class="vis">VISITA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td>
+              <td class="rep">REPONE</td><td class="vis">VISITA</td><td class="vis">VISITA</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="lev">LEVANTA</td><td class="no">—</td>
             </tr>
             <tr>
               <th scope="row">CARRUSELL</th>
@@ -52,7 +53,7 @@
             </tr>
             <tr>
               <th scope="row">OREFAL</th>
-              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="mix">LEV/<br>REPO</td><td class="no">—</td>
+              <td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="rep">REPONE</td><td class="no">—</td><td class="lev">LEVANTA</td><td class="no">—</td>
             </tr>
             <tr>
               <th scope="row">AGERAN</th>
@@ -91,6 +92,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
