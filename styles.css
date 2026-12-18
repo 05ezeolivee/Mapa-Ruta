@@ -101,6 +101,20 @@ body {
   font-size: 13px;
 }
 #today-day { color: #facc15; }
+#next-pickup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #facc15;
+  border-bottom: 2px solid #0f172a;
+  color: #0f172a;
+  font-weight: 800;
+}
+#next-pickup span { font-size: 12px; }
+#next-pickup b { font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+#next-pickup.done { background: #e2e8f0; color: #475569; }
 #today table { border-spacing: 0; border-collapse: collapse; }
 #today th, #today td {
   height: 27px;

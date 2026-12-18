@@ -102,6 +102,66 @@
   document.addEventListener('visibilitychange', renderToday);
   setInterval(renderToday, 60000);
 
+  /* ======= Próximo local en levantar pedidos ======= */
+  // Hora desde la que se empieza a levantar en cada local ('HH:MM').
+  // El nombre debe coincidir con el de la tabla semanal.
+  var PICKUP_START = {
+    'DISCO 11':  '08:00',
+    'CARRUSELL': '09:00',
+    'OREFAL':    '10:00',
+    'AGERAN':    '11:00',
+    'TATA 318':  '13:00',
+    'TATA 312':  '14:00'
+  };
+
+  var nextBox = document.getElementById('next-pickup');
+  var nextHtml = '';
+
+  // Locales que levantan hoy (según la tabla) y todavía no empezaron
+  function nextPickup() {
+    var now = new Date();
+    var minutes = now.getHours() * 60 + now.getMinutes();
+    var day = (now.getDay() + 6) % 7; // 0 = lunes
+    var rows = document.querySelector('#screen-table table').tBodies[0].rows;
+    var today = 0;
+    var next = null;
+
+    for (var i = 0; i < rows.length; i++) {
+      var type = rows[i].cells[day + 1].className;
+      if (type !== 'lev' && type !== 'mix') continue;
+      var name = rows[i].cells[0].textContent;
+      var time = PICKUP_START[name];
+      if (!time) continue;
+      today++;
+      var parts = time.split(':');
+      var start = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      if (start > minutes && (!next || start < next.start)) {
+        next = { name: name, time: time, start: start };
+      }
+    }
+    return { today: today, next: next };
+  }
+
+  function renderNext() {
+    var r = nextPickup();
+    var html;
+    if (r.next) {
+      html = '<span>PRÓXIMO LEVANTE</span><b>' + r.next.name + ' · ' + r.next.time + '</b>';
+    } else {
+      html = '<span>PRÓXIMO LEVANTE</span><b>' +
+        (r.today ? 'No quedan próximos horarios' : 'Hoy no hay locales para levantar') + '</b>';
+    }
+    nextBox.classList.toggle('done', !r.next);
+    if (html !== nextHtml) {
+      nextHtml = html;
+      nextBox.innerHTML = html;
+    }
+  }
+
+  renderNext();
+  document.addEventListener('visibilitychange', renderNext);
+  setInterval(renderNext, 10000);
+
   /* ======================== Mapa ======================== */
   var PLACES = [
     { name: 'CARRUSELL',          pos: [-34.8902534, -56.1524001] },
